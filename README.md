@@ -6,19 +6,19 @@
 
 <a href="https://vanniworks.com"><img src="assets/btn-live.svg?v=3" alt="vanniworks.com (live)" width="44%"></a>
 
-<img src="assets/about.svg?v=3" alt="> software engineer and student at finki. i build websites, saas products and apps for clients locally and globally." width="100%">
+<img src="assets/bio.svg" alt="> software engineer and student at finki. i build websites, saas products and apps for clients locally and globally." width="100%">
 
 </div>
 
 <br>
 
-<img src="assets/h-contrib.svg?v=3" alt="contributions" width="100%">
+<img src="assets/t-contrib.svg" alt="contributions" width="100%">
 
 <img src="assets/contrib.svg" alt="contributions in the last year" width="100%">
 
 <br><br>
 
-<img src="assets/h-contact.svg?v=3" alt="contact" width="100%">
+<img src="assets/t-contact.svg" alt="contact" width="100%">
 
 <div align="center">
 
@@ -28,6 +28,6 @@
 
 <br>
 
-<img src="assets/forge.webp" alt="the V standing in volumetric fire. built in 0 and 1, ohrid / skopje, mk" width="100%">
+<img src="assets/fire.webp" alt="a forged steel V standing in a fire on a bed of coals. built in 0 and 1, ohrid / skopje, mk" width="100%">
 
 </div>
