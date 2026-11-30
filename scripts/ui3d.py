@@ -1,4 +1,4 @@
-"""The profile README's 3D keycap buttons (assets/btn-*.svg). Headers and the bio line are
+"""The profile README's 3D keycap buttons (assets/key-*.svg). Headers and the bio line are
 scripts/type.py; the fire is scripts/forge_render.py -> assets/fire.webp.
 
 Every 3D bit is projected here (perspective, backface culling, lighting) and baked
@@ -347,8 +347,8 @@ V_POLY = [(8, 10), (30, 10), (50, 68), (70, 10), (92, 10), (62, 92), (38, 92)]
 
 
 if __name__ == "__main__":
-    keycap("btn-live.svg", "vanniworks.com", "live / open the site", ORA, "live", 0.0, wide=4.2, w_px=560, h_px=200,
+    keycap("key-live.svg", "vanniworks.com", "live / open the site", ORA, "live", 0.0, wide=4.2, w_px=560, h_px=200,
            cap=ORA, legend="#0b0b0b", aria="vanniworks.com")
-    keycap("btn-site.svg", "site", "vanniworks.com", ORA, "globe", 0.12, aria="site: vanniworks.com")
-    keycap("btn-linkedin.svg", "linkedin", "jovanvasilevski", YEL, "in", 0.22, aria="linkedin: jovanvasilevski")
-    keycap("btn-instagram.svg", "instagram", "@vasilevski_j", RED, "ig", 0.32, aria="instagram: @vasilevski_j")
+    keycap("key-site.svg", "site", "vanniworks.com", ORA, "globe", 0.12, aria="site: vanniworks.com")
+    keycap("key-linkedin.svg", "linkedin", "jovanvasilevski", YEL, "in", 0.22, aria="linkedin: jovanvasilevski")
+    keycap("key-instagram.svg", "instagram", "@vasilevski_j", RED, "ig", 0.32, aria="instagram: @vasilevski_j")

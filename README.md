@@ -4,7 +4,7 @@
   <img src="assets/banner.svg" alt="VANNI WORKS" width="100%">
 </a>
 
-<a href="https://vanniworks.com"><img src="assets/btn-live.svg?v=3" alt="vanniworks.com (live)" width="44%"></a>
+<a href="https://vanniworks.com"><img src="assets/key-live.svg" alt="vanniworks.com (live)" width="44%"></a>
 
 <img src="assets/bio.svg" alt="> software engineer and student at finki. i build websites, saas products and apps for clients locally and globally." width="100%">
 
@@ -14,7 +14,7 @@
 
 <img src="assets/t-contrib.svg" alt="contributions" width="100%">
 
-<img src="assets/contrib.svg" alt="contributions in the last year" width="100%">
+<img src="assets/contributions.svg" alt="contributions in the last year" width="100%">
 
 <br><br>
 
@@ -22,9 +22,9 @@
 
 <div align="center">
 
-<a href="https://vanniworks.com"><img src="assets/btn-site.svg?v=3" alt="site: vanniworks.com" width="32%"></a>
-<a href="https://www.linkedin.com/in/jovanvasilevski"><img src="assets/btn-linkedin.svg?v=3" alt="linkedin: jovanvasilevski" width="32%"></a>
-<a href="https://www.instagram.com/vasilevski_j"><img src="assets/btn-instagram.svg?v=3" alt="instagram: @vasilevski_j" width="32%"></a>
+<a href="https://vanniworks.com"><img src="assets/key-site.svg" alt="site: vanniworks.com" width="32%"></a>
+<a href="https://www.linkedin.com/in/jovanvasilevski"><img src="assets/key-linkedin.svg" alt="linkedin: jovanvasilevski" width="32%"></a>
+<a href="https://www.instagram.com/vasilevski_j"><img src="assets/key-instagram.svg" alt="instagram: @vasilevski_j" width="32%"></a>
 
 <br>
 
