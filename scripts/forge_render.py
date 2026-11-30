@@ -1,8 +1,9 @@
-"""Renders assets/fire.webp: scripts/forge/forge.html (WebGL2 volumetric fire + the V)
-is rendered frame by frame in headless Chrome (GPU), then bloom, film grain, rising
-binary digits and the HUD are composited here and the loop is encoded as animated WebP.
+"""Renders assets/fire.webp: scripts/forge/forge.html (a raymarched fire on a bed of coals,
+the forged-steel V standing in it) is rendered frame by frame in headless Chrome (GPU), then
+bloom, film grain and the corner labels are composited here and the loop is encoded as
+animated WebP.
 
-usage: python scripts/forge_render.py            # full loop -> assets/forge.webp
+usage: python scripts/forge_render.py            # full loop -> assets/fire.webp (FIRE_OUT, FIRE_HUD to change)
        python scripts/forge_render.py preview 30 # one frame (index of 120) -> /tmp-ish png
 needs Pillow and fonts/GeistMono.ttf (python scripts/fonts.py)
 """
@@ -11,7 +12,6 @@ import io
 import json
 import math
 import os
-import random
 import re
 import subprocess
 import sys
@@ -46,11 +46,9 @@ def font(size, wght=500):
     return f
 
 
-F_HUD, F_BIT, F_BIT2 = font(13, 500), font(15, 700), font(11, 700)
-rnd = random.Random(5)
-BITS = [dict(x=rnd.uniform(0.2, 0.8), s=rnd.random(), k=1 + rnd.randrange(2), ch=rnd.choice("01"),
-             big=rnd.random() < 0.35, sway=rnd.uniform(6, 18)) for _ in range(46)]
-
+F_HUD = font(13, 500)
+# the four corner labels; FIRE_HUD="tl|tr|bl|br" swaps them (the status repo uses its own)
+HUD = os.environ.get("FIRE_HUD", "> exit 0|[ ohrid / skopje, mk ]|built in 0 and 1|vanniworks / forge").split("|")
 
 def overlay(img, i):
     t = i / N
@@ -65,15 +63,14 @@ def overlay(img, i):
     base = ImageChops.subtract(base, g.point(lambda v: max(0, 128 - v) // 6))
     # HUD
     d = ImageDraw.Draw(base)
-    d.text((42, 38), "> exit 0", font=F_HUD, fill=GRAY)
+    tl, tr, bl, br = HUD
+    d.text((42, 38), tl, font=F_HUD, fill=GRAY)
     if int(t * N / (FPS / 2)) % 2 == 0:
-        w = d.textlength("> exit 0 ", font=F_HUD)
+        w = d.textlength(tl + " ", font=F_HUD)
         d.rectangle([42 + w, 39, 42 + w + 8, 53], fill=ORA)
-    s = "[ ohrid / skopje, mk ]"
-    d.text((W - 42 - d.textlength(s, font=F_HUD), 38), s, font=F_HUD, fill=GRAY)
-    d.text((42, H - 54), "built in 0 and 1", font=F_HUD, fill=ORA)
-    s = "vanniworks / forge"
-    d.text((W - 42 - d.textlength(s, font=F_HUD), H - 54), s, font=F_HUD, fill=DIMG)
+    d.text((W - 42 - d.textlength(tr, font=F_HUD), 38), tr, font=F_HUD, fill=GRAY)
+    d.text((42, H - 54), bl, font=F_HUD, fill=ORA)
+    d.text((W - 42 - d.textlength(br, font=F_HUD), H - 54), br, font=F_HUD, fill=DIMG)
     return base
 
 
@@ -87,7 +84,7 @@ if __name__ == "__main__":
         # shipped at 1024 wide: still sharp on a phone, and a third less to decode every frame
         ow = int(os.environ.get("OUT_W", 1024))
         frames = [overlay(f, i).resize((ow, round(H * ow / W)), Image.LANCZOS) for i, f in enumerate(render())]
-        path = os.path.join(ROOT, "assets", "fire.webp")
+        path = os.environ.get("FIRE_OUT") or os.path.join(ROOT, "assets", "fire.webp")
         frames[0].save(path, save_all=True, append_images=frames[1:], duration=round(1000 / FPS), loop=0,
                        quality=int(os.environ.get("Q", 70)), method=6)
         print(path, f"{os.path.getsize(path) / 1e6:.2f} MB", len(frames), "frames")
