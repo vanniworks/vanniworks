@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build assets/contrib.svg.
+"""Build assets/contributions.svg.
 
 Two armoured 3D fighters punch spinning contribution cubes at
 each other across a 3D city of contribution bars, seen in perspective. Every hit
@@ -30,7 +30,7 @@ import random
 import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, "assets", "contrib.svg")
+OUT = os.path.join(ROOT, "assets", "contributions.svg")
 CACHE = os.path.join(ROOT, "assets", "contrib.json")
 LOGIN = os.environ.get("GH_LOGIN", "vanniworks")
 
@@ -683,7 +683,7 @@ def main():
     d = fetch()
     with open(OUT, "w") as f:
         f.write(build(d))
-    print(f"contrib.svg: {d['year']} last year, {d['all']} all time")
+    print(f"contributions.svg: {d['year']} last year, {d['all']} all time")
 
 
 if __name__ == "__main__":
