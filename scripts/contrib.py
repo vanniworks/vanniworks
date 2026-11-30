@@ -6,7 +6,10 @@ each other across a 3D city of contribution bars, seen in perspective. Every hit
 sends a shockwave across the floor and glitches the count, an extruded 3D number
 built from 0/1 cells.
 
-Built to stay light to animate (phones): the city is a few dozen merged paths,
+Text is in Geist Mono (SterlingHydro's type family), embedded from
+assets/src/fonts. Built to stay light to animate (phones): the city is one
+picture, its 3D render baked once by `npm run studio -- city`
+(assets/src/city*.webp: GitHub greens, VANNI in molten lava with a breathing glow),
 and the two fighters are a 3D model (scripts/creatures.js: RobotExpressive by
 Tomás Laulhé, CC0, restyled) rendered once by `npm run bake` into strips of frames
 in assets/src/figures.json. Without that file they fall back to 0/1 text figures.
@@ -18,6 +21,7 @@ Env: GH_TOKEN (or GITHUB_TOKEN), GH_LOGIN (default: vanniworks).
 Without a token it reuses the numbers cached in assets/contrib.json.
 Pure stdlib.
 """
+import base64
 import datetime as dt
 import json
 import math
@@ -31,7 +35,8 @@ CACHE = os.path.join(ROOT, "assets", "contrib.json")
 LOGIN = os.environ.get("GH_LOGIN", "vanniworks")
 
 W, H = 1280, 540
-FONT = "ui-monospace,'JetBrains Mono',SFMono-Regular,Menlo,Consolas,monospace"
+FONT = "'Geist Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace"
+SRC = os.path.join(ROOT, "assets", "src")
 CREAM, YEL, ORA, RED = "#FFF1C2", "#FFD23A", "#FF8A1F", "#F0402A"
 GRID_LV = ["#121212", "#3a0e07", "#7a1d10", "#c4321d", ORA, YEL]
 T = 3.6  # one full exchange, seconds
@@ -89,6 +94,33 @@ def fetch():
     with open(CACHE, "w") as f:
         json.dump(data, f, indent=2)
     return data
+
+
+# ------------------------------------------------------------------ type and the baked city
+
+def font_faces():
+    """SterlingHydro's type, embedded (an SVG shown as <img> can't load fonts from anywhere
+    else): subsets of Geist Mono and Plus Jakarta Sans in assets/src/fonts."""
+    out = []
+    for fam, file in (("Geist Mono", "GeistMono.woff2"), ("Plus Jakarta Sans", "PlusJakartaSans.woff2")):
+        with open(os.path.join(SRC, "fonts", file), "rb") as f:
+            b64 = base64.b64encode(f.read()).decode()
+        out.append(f"@font-face{{font-family:'{fam}';font-weight:100 900;src:url(data:font/woff2;base64,{b64}) format('woff2')}}")
+    return "".join(out)
+
+
+def city_image():
+    """the 3D city, rendered once by `npm run studio -- city`: the city itself, and the glow of
+    its molten letters as a second picture on top that breathes"""
+    imgs = []
+    for name, cls in (("city", ""), ("city-glow", ' class="lava"')):
+        with open(os.path.join(SRC, name + ".json")) as f:
+            box = json.load(f)
+        with open(os.path.join(SRC, name + ".webp"), "rb") as f:
+            b64 = base64.b64encode(f.read()).decode()
+        imgs.append(f'<image{cls} x="{box["x"]}" y="{box["y"]}" width="{box["w"]}" height="{box["h"]}" '
+                    f'href="data:image/webp;base64,{b64}"/>')
+    return f'<g class="city">{"".join(imgs)}</g>'
 
 
 # ------------------------------------------------------------------ helpers
@@ -292,20 +324,10 @@ def arm(facing, rng, fill):
 FIGS_JSON = os.path.join(ROOT, "assets", "src", "figures.json")
 
 GCOLS, GROWS = 53, 7
+CITY_CAM = (W / 2, 402, 410, (0.0, 30.0, -4.0), 70)  # cx, cy, focal, position, pitch
+GRID_SEED = 7  # the grid is made up, and fixed: the 3D city is baked from it once
 LEVEL_H = [0.06, 0.2, 0.36, 0.52, 1.0, 1.35]  # bar heights per level, world units (the letters are 5)
 ROW_P, BAR_D = 1.25, 1.0  # the rows' spacing and the bars' depth: near-square cells, so the letters read
-LEVEL_TOP = ["#191919", "#5a160c", "#a02a18", "#e0401f", ORA, YEL]
-
-
-def shade(hex_, k):
-    """darker (k < 1) or toward cream (k > 1)"""
-    r, g, b = (int(hex_[i:i + 2], 16) for i in (1, 3, 5))
-    if k <= 1:
-        r, g, b = r * k, g * k, b * k
-    else:
-        t = k - 1
-        r, g, b = r + (255 - r) * t, g + (241 - g) * t, b + (194 - b) * t
-    return "#%02x%02x%02x" % (int(r), int(g), int(b))
 
 
 class Cam:
@@ -348,49 +370,6 @@ def make_grid(rng):
     return cells
 
 
-def city(cam, cells, rows_css):
-    """The grid as bars in perspective. Painted back row first; within a row the side faces,
-    then the tops, then the fronts, each merged into one path per colour, so the whole city
-    is a few dozen paths however many bars it has."""
-    out = []
-    size = 0.8
-    for r in range(GROWS - 1, -1, -1):  # far to near
-        z0 = r * ROW_P
-        z1 = z0 + BAR_D
-        faces = {}  # (kind, level) -> [paths]
-        for c in range(GCOLS):
-            lv = cells[GROWS - 1 - r][c]
-            h = LEVEL_H[lv]
-            x0 = (c - GCOLS / 2) * 1.0
-            x1 = x0 + size
-            # the side you can see: the one facing the camera's middle
-            if x1 < cam.pos[0]:
-                side = [cam.p(x1, 0, z0), cam.p(x1, 0, z1), cam.p(x1, h, z1), cam.p(x1, h, z0)]
-            elif x0 > cam.pos[0]:
-                side = [cam.p(x0, 0, z0), cam.p(x0, 0, z1), cam.p(x0, h, z1), cam.p(x0, h, z0)]
-            else:
-                side = None
-            top = [cam.p(x0, h, z0), cam.p(x1, h, z0), cam.p(x1, h, z1), cam.p(x0, h, z1)]
-            front = [cam.p(x0, 0, z0), cam.p(x1, 0, z0), cam.p(x1, h, z0), cam.p(x0, h, z0)]
-            if side and lv:
-                faces.setdefault(("s", lv), []).append(poly(side))
-            faces.setdefault(("t", lv), []).append(poly(top))
-            if lv:
-                faces.setdefault(("f", lv), []).append(poly(front))
-        g = []
-        for kind in ("s", "t", "f"):
-            for lv in range(6):
-                d = faces.get((kind, lv))
-                if not d:
-                    continue
-                top = LEVEL_TOP[lv]
-                fill = f"url(#wv{lv})" if kind == "t" else shade(top, 0.62 if kind == "f" else 0.4)
-                g.append(f'<path d="{"".join(d)}" fill="{fill}"/>')
-        # each row rises out of the floor, front rows first
-        out.append(f'<g class="rw" style="animation-delay:{0.25 + (GROWS - 1 - r) * 0.0 + r * 0.09:.2f}s">{"".join(g)}</g>')
-    return "".join(out)
-
-
 def cube(s, cols):
     """a small cube seen from above-front: top, left and right faces"""
     a, b = s * 0.5, s * 0.29
@@ -424,6 +403,7 @@ def build(d):
         baked = {}
 
     css = [
+        font_faces(),
         f"text{{font-family:{FONT}}}",
         ".fig text,.arm text{font-size:6px;font-weight:700;white-space:pre}",
         ".ash text{font-size:9px;font-weight:700}",
@@ -523,30 +503,19 @@ def build(d):
                     f'<text x="{x + 12}" y="{by + 37}" font-size="16" font-weight="800" fill="{YEL if i == 0 else CREAM}">{v}</text>')
 
     # ---------- the city
-    cam = Cam(W / 2, 402, 410, (0.0, 30.0, -4.0), 70)
-    cells_g = make_grid(rng)
-    # a light band sweeping across every top, left to right
+    cam = Cam(*CITY_CAM)
     x_left, _ = cam.p(-GCOLS / 2, 0, 0)
     x_right, _ = cam.p(GCOLS / 2, 0, 0)
     span = x_right - x_left
-    for lv, top in enumerate(LEVEL_TOP):
-        if lv == 0:
-            # the empty days (most of the tiles) stay still: the band barely showed on them
-            defs.append(f'<linearGradient id="wv0"><stop stop-color="{top}"/></linearGradient>')
-            continue
-        bright = shade(top, 1.55)
-        defs.append(f'<linearGradient id="wv{lv}" gradientUnits="userSpaceOnUse" x1="{x_left - 260:.0f}" x2="{x_left - 20:.0f}" y1="0" y2="0">'
-                    f'<stop offset="0" stop-color="{top}"/><stop offset=".42" stop-color="{top}"/><stop offset=".5" stop-color="{bright}"/>'
-                    f'<stop offset=".58" stop-color="{top}"/><stop offset="1" stop-color="{top}"/>'
-                    f'<animateTransform attributeName="gradientTransform" type="translate" values="0 0;{span + 320:.0f} 0;{span + 320:.0f} 0" keyTimes="0;.7;1" dur="5s" repeatCount="indefinite"/>'
-                    f'</linearGradient>')
     # a warm pool of light on the floor under it
     fx0, fy0 = cam.p(0, 0, GROWS * ROW_P / 2)
     defs.append(f'<radialGradient id="floor" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="{ORA}" stop-opacity=".22"/><stop offset="1" stop-color="{ORA}" stop-opacity="0"/></radialGradient>')
     body.append(f'<ellipse cx="{fx0:.0f}" cy="{fy0:.0f}" rx="{span * 0.62:.0f}" ry="95" fill="url(#floor)"/>')
-    css.append(".rw{transform-box:fill-box;transform-origin:50% 100%;animation:rw 1.1s cubic-bezier(.16,1,.3,1) both}"
-               "@keyframes rw{from{transform:scaleY(.02);opacity:0}to{transform:scaleY(1);opacity:1}}")
-    body.append(city(cam, cells_g, css))
+    # the city rises out of the floor once, then stands
+    css.append(".city{transform-box:fill-box;transform-origin:50% 100%;animation:rise 1.4s cubic-bezier(.16,1,.3,1) .2s both}"
+               "@keyframes rise{from{transform:translateY(18px) scaleY(.6);opacity:0}to{transform:none;opacity:1}}"
+               ".lava{animation:lava 2.6s ease-in-out infinite alternate}@keyframes lava{from{opacity:.45}to{opacity:1}}")
+    body.append(city_image())
 
     # ---------- the two entities, standing at the ends
     css.append(".hov{animation:hv 2.2s ease-in-out infinite alternate}@keyframes hv{from{transform:translateY(0)}to{transform:translateY(-9px)}}")
@@ -718,4 +687,10 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    if sys.argv[1:] == ["grid"]:  # for `npm run studio -- city`: the grid and the camera, as JSON
+        print(json.dumps(dict(grid=make_grid(random.Random(GRID_SEED)), cols=GCOLS, rows=GROWS, levelH=LEVEL_H,
+                              rowP=ROW_P, barD=BAR_D, cam=dict(f=CITY_CAM[2], cx=CITY_CAM[0], cy=CITY_CAM[1],
+                                                               pos=CITY_CAM[3], pitch=CITY_CAM[4]))))
+    else:
+        main()

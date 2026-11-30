@@ -1,10 +1,10 @@
-"""Renders assets/forge.webp: scripts/forge/forge.html (WebGL2 volumetric fire + the V)
+"""Renders assets/fire.webp: scripts/forge/forge.html (WebGL2 volumetric fire + the V)
 is rendered frame by frame in headless Chrome (GPU), then bloom, film grain, rising
 binary digits and the HUD are composited here and the loop is encoded as animated WebP.
 
 usage: python scripts/forge_render.py            # full loop -> assets/forge.webp
        python scripts/forge_render.py preview 30 # one frame (index of 120) -> /tmp-ish png
-needs Pillow and fonts/JetBrainsMono.ttf (see ui3d.py)
+needs Pillow and fonts/GeistMono.ttf (python scripts/fonts.py)
 """
 import base64
 import io
@@ -38,7 +38,7 @@ def render(only=None, ss=2):
 
 
 def font(size, wght=500):
-    f = ImageFont.truetype(os.path.join(ROOT, "fonts", "JetBrainsMono.ttf"), size)
+    f = ImageFont.truetype(os.path.join(ROOT, "fonts", "GeistMono.ttf"), size)
     try:
         f.set_variation_by_axes([wght])
     except Exception:
@@ -56,31 +56,15 @@ def overlay(img, i):
     t = i / N
     base = img.copy()
     # bloom: bright pass, wide + tight blur, added back
-    bright = base.point(lambda v: max(0, v - 175) * 2)
+    bright = base.point(lambda v: max(0, v - 200) * 2)
     glow = ImageChops.add(bright.filter(ImageFilter.GaussianBlur(18)), bright.filter(ImageFilter.GaussianBlur(5)))
-    base = ImageChops.add(base, glow.point(lambda v: int(v * 0.45)))
-    # binary digits rising out of the fire, with their own glow
-    layer = Image.new("RGB", (W, H))
-    d = ImageDraw.Draw(layer)
-    for b in BITS:
-        life = (b["s"] + t * b["k"]) % 1.0
-        fade = min(1.0, life / 0.12) * (1 - max(0.0, (life - 0.55) / 0.45))
-        if fade <= 0:
-            continue
-        x = W * b["x"] + b["sway"] * math.sin(2 * math.pi * (life + b["s"]))
-        y = H * 0.72 - life * H * 0.62
-        hot = 1 - life
-        col = tuple(int(c * fade) for c in ((255, int(170 + 70 * hot), int(60 + 120 * hot * hot))))
-        d.text((x, y), b["ch"], font=F_BIT if b["big"] else F_BIT2, fill=col)
-    base = ImageChops.add(base, ImageChops.add(layer, layer.filter(ImageFilter.GaussianBlur(4))))
+    base = ImageChops.add(base, glow.point(lambda v: int(v * 0.3)))
     # film grain (fresh every frame, like film)
     g = Image.effect_noise((W, H), 14).convert("RGB")
     base = ImageChops.add(base, g.point(lambda v: max(0, v - 128) // 6))
     base = ImageChops.subtract(base, g.point(lambda v: max(0, 128 - v) // 6))
     # HUD
     d = ImageDraw.Draw(base)
-    for x0, y0, dx, dy in ((18, 18, 1, 1), (W - 19, 18, -1, 1), (18, H - 19, 1, -1), (W - 19, H - 19, -1, -1)):
-        d.line([(x0, y0 + dy * 26), (x0, y0), (x0 + dx * 26, y0)], fill=ORA, width=2)
     d.text((42, 38), "> exit 0", font=F_HUD, fill=GRAY)
     if int(t * N / (FPS / 2)) % 2 == 0:
         w = d.textlength("> exit 0 ", font=F_HUD)
@@ -100,8 +84,10 @@ if __name__ == "__main__":
         overlay(render(k)[0], k).save(out)
         print(out)
     else:
-        frames = [overlay(f, i) for i, f in enumerate(render())]
-        path = os.path.join(ROOT, "assets", "forge.webp")
+        # shipped at 1024 wide: still sharp on a phone, and a third less to decode every frame
+        ow = int(os.environ.get("OUT_W", 1024))
+        frames = [overlay(f, i).resize((ow, round(H * ow / W)), Image.LANCZOS) for i, f in enumerate(render())]
+        path = os.path.join(ROOT, "assets", "fire.webp")
         frames[0].save(path, save_all=True, append_images=frames[1:], duration=round(1000 / FPS), loop=0,
                        quality=int(os.environ.get("Q", 70)), method=6)
         print(path, f"{os.path.getsize(path) / 1e6:.2f} MB", len(frames), "frames")

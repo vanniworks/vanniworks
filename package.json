@@ -3,7 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "bake": "node scripts/bake.mjs"
+    "bake": "node scripts/bake.mjs",
+    "studio": "node scripts/studio.mjs"
   },
   "devDependencies": {
     "playwright-core": "^1.65.1",

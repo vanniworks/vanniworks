@@ -1,0 +1,24 @@
+<!doctype html>
+<!-- The studio: a physically based 3D render of the contributions city.
+     Driven by scripts/studio.mjs, which asks for frames with window.frame(i). -->
+<meta charset="utf-8" />
+<style>
+  html,
+  body {
+    margin: 0;
+    background: #000;
+  }
+</style>
+<script type="importmap">
+  { "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/" } }
+</script>
+<script type="module">
+  import { setup } from '/scripts/studio/studio.js';
+  const job = JSON.parse(new URLSearchParams(location.search).get('job'));
+  try {
+    window.frame = await setup(job);
+    window.ready = true;
+  } catch (e) {
+    window.ready = 'ERROR ' + (e.stack || e);
+  }
+</script>

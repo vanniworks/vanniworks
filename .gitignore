@@ -1,4 +1,4 @@
 node_modules/
 .playwright-mcp/
-fonts/
+/fonts/
 __pycache__/
