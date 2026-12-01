@@ -16,8 +16,8 @@ const S = 1.25; // pixels per unit
 const IDLE = 6;
 const PUNCH = 8;
 const HIT = 8;
-const ACCENT = { L: '#b8913e', R: '#a3301d' };
-const RIM = { L: '#ffc861', R: '#ff5a2a' };
+const ACCENT = { L: '#c9c4bd', R: '#bc442d' };
+const RIM = { L: '#ffffff', R: '#d4553b' };
 
 export async function strip({ side }) {
   const facing = side === 'L' ? 1 : -1;
@@ -51,7 +51,7 @@ export async function strip({ side }) {
           : new THREE.MeshStandardMaterial({ color: '#0b0a09', metalness: 0.5, roughness: 0.35 });
     mat.envMap = env;
     mat.envMapIntensity = 1.1;
-    mat.emissive = new THREE.Color('#fff1c2');
+    mat.emissive = new THREE.Color('#FFFFFF');
     mat.emissiveIntensity = 0;
     mat.morphTargets = true;
     o.material = mat;
@@ -86,7 +86,7 @@ export async function strip({ side }) {
   key.position.set(40 * facing, 160, 240);
   const rim = new THREE.DirectionalLight(RIM[side], 4.5);
   rim.position.set(260 * facing, 80, -140);
-  const back = new THREE.DirectionalLight('#ff8a1f', 1.6);
+  const back = new THREE.DirectionalLight('#BC442D', 1.6);
   back.position.set(-220 * facing, 120, -200);
   scene.add(key, rim, back);
 

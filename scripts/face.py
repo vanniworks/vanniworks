@@ -27,7 +27,7 @@ DRAW_H = 460.0
 CX = 640.0
 CYCLE = 11            # two scan sweeps of 5.5s
 EASE = "cubic-bezier(.16,1,.3,1)"
-COLORS = ["#5a160c", "#a02a18", "#F0402A", "#FF8A1F", "#FFD23A"]
+COLORS = ["#5a160c", "#a02a18", "#BC442D", "#BC442D", "#D4553B"]
 LEVELS = [0.10, 0.26, 0.46, 0.70]
 
 
@@ -115,7 +115,7 @@ def main():
 .lg{{animation:lg {CYCLE}s infinite}}
 @keyframes lg{{0%,3%{{opacity:1}}14%,47%{{opacity:.16}}56%,100%{{opacity:1}}}}
 .fh{{animation:fh 2.2s steps(1) infinite}}
-@keyframes fh{{0%,100%{{fill:#FFD23A}}40%{{fill:#FFF1C2}}46%{{fill:#FFD23A}}}}
+@keyframes fh{{0%,100%{{fill:#D4553B}}40%{{fill:#FFFFFF}}46%{{fill:#D4553B}}}}
 <!--/face-css-->"""
     svg = svg.replace("@media (prefers-reduced-motion:reduce)", css + "\n@media (prefers-reduced-motion:reduce)", 1)
 

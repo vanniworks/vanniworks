@@ -1,5 +1,5 @@
 """The README's type: section headers (assets/t-*.svg) and the bio line (assets/bio.svg).
-Type is SterlingHydro's Plus Jakarta Sans, with Geist Mono for the code bits. All type is
+Headlines are Archivo Expanded, the bio and code bits JetBrains Mono (the vanniworks.com type). All type is
 converted to paths, so it renders the same inside GitHub's <img>; backgrounds are transparent
 and the colours follow the viewer's light or dark scheme.
 
@@ -16,7 +16,7 @@ from fontTools.varLib.instancer import instantiateVariableFont
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FONTS = os.path.join(ROOT, "fonts")
 W, H = 1280, 150
-BONE, YEL, ORA = "#F5F3F1", "#FFD23A", "#FF8A1F"
+BONE, YEL, ORA = "#F5F3F1", "#D4553B", "#BC442D"
 RM = "@media (prefers-reduced-motion:reduce){*{animation:none!important}}"
 
 
@@ -27,8 +27,8 @@ def n(v):
 
 
 class Font:
-    def __init__(self, file, wght):
-        f = instantiateVariableFont(TTFont(os.path.join(FONTS, file)), {"wght": wght})
+    def __init__(self, file, wght, **axes):
+        f = instantiateVariableFont(TTFont(os.path.join(FONTS, file)), {"wght": wght, **axes})
         self.gs, self.cmap, self.upm, self.hmtx = f.getGlyphSet(), f.getBestCmap(), f["head"].unitsPerEm, f["hmtx"]
 
     def glyphs(self, text, size, x, y, tracking=0.0, anchor="start"):
@@ -51,17 +51,17 @@ class Font:
         return "".join(g[1] for g in gl), w
 
 
-J5 = Font("PlusJakartaSans.ttf", 500)
-J4 = Font("PlusJakartaSans.ttf", 400)
-J3 = Font("PlusJakartaSans.ttf", 300)
-GM4 = Font("GeistMono.ttf", 400)
-GM6 = Font("GeistMono.ttf", 600)
+D8 = Font("Archivo.ttf", 800, wdth=118)  # Archivo Expanded: headlines
+JB5 = Font("JetBrainsMono.ttf", 500)
+JB4 = Font("JetBrainsMono.ttf", 400)
+GM4 = Font("JetBrainsMono.ttf", 400)
+GM6 = Font("JetBrainsMono.ttf", 700)
 
 
 def about():
     lines = ["software engineer and student at finki.", "i build websites, saas products and apps for clients locally and globally."]
     full = " ".join(lines)
-    size = 24
+    size = 21
     rnd = random.Random(7)
     chars, clips = [], []
     css = [".ch{animation:ch .5s steps(1) both}@keyframes ch{from{opacity:0}to{opacity:1}}",
@@ -69,12 +69,12 @@ def about():
            ".car{animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}",
            ".glint{animation:gl 7s ease-in-out 3s infinite}@keyframes gl{0%{transform:translateX(-300px)}40%,100%{transform:translateX(1500px)}}",
            f".b1{{fill:{YEL}}}.b2{{fill:{BONE}}}.dim{{fill:#5c5c5c}}",
-           "@media (prefers-color-scheme:light){.b1{fill:#9A6700}.b2{fill:#1F2328}.dim{fill:#8C959F}.glint{display:none}}",
+           "@media (prefers-color-scheme:light){.b1{fill:#A33B26}.b2{fill:#1F2328}.dim{fill:#8C959F}.glint{display:none}}",
            RM]
     k = 0
     car = None
     for li, line in enumerate(lines):
-        font = J4 if li else J5
+        font = JB4 if li else JB5
         gl, lw = font.glyphs(line, size, 0, 0, -0.1)
         x0 = (W - lw) / 2
         y = 62 + li * 40
@@ -110,12 +110,12 @@ def about():
 
 
 def header(fname, cmd, title):
-    """the word in light Plus Jakarta Sans: it rises in letter by letter, a caret blinks after
+    """the word in Archivo Expanded ExtraBold: it rises in letter by letter, a caret blinks after
     it, and every few seconds a slow wave lifts the letters a couple of pixels"""
     H = 124
     size = 66
     x0, base = 2, 98
-    gl, tw = J3.glyphs(title, size, x0, base, -0.03 * size)
+    gl, tw = D8.glyphs(title, size, x0, base, -0.025 * size)
     css = [
         ".l{animation:in .9s cubic-bezier(.16,1,.3,1) both,wave 7s ease-in-out 2s infinite}",
         "@keyframes in{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}",

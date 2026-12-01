@@ -1,5 +1,5 @@
-"""Fetches the type into fonts/ (gitignored): SterlingHydro's Plus Jakarta Sans and Geist,
-plus Geist Mono, all OFL from github.com/google/fonts, and cuts the static weights the 3D
+"""Fetches the type into fonts/ (gitignored): Archivo and JetBrains Mono (the vanniworks.com
+type), plus the older Plus Jakarta Sans, Geist and Geist Mono, all OFL from github.com/google/fonts, and cuts the static weights the 3D
 text needs (three.js reads static outlines only).
 
 run: python scripts/fonts.py   (needs fonttools)
@@ -17,6 +17,8 @@ FILES = {
     "PlusJakartaSans.ttf": "plusjakartasans/PlusJakartaSans%5Bwght%5D.ttf",
     "Geist.ttf": "geist/Geist%5Bwght%5D.ttf",
     "GeistMono.ttf": "geistmono/GeistMono%5Bwght%5D.ttf",
+    "Archivo.ttf": "archivo/Archivo%5Bwdth,wght%5D.ttf",
+    "JetBrainsMono.ttf": "jetbrainsmono/JetBrainsMono%5Bwght%5D.ttf",
 }
 
 os.makedirs(FONTS, exist_ok=True)

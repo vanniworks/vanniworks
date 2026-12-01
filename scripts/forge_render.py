@@ -5,7 +5,7 @@ animated WebP.
 
 usage: python scripts/forge_render.py            # full loop -> assets/fire.webp (FIRE_OUT, FIRE_HUD to change)
        python scripts/forge_render.py preview 30 # one frame (index of 120) -> /tmp-ish png
-needs Pillow and fonts/GeistMono.ttf (python scripts/fonts.py)
+needs Pillow and fonts/JetBrainsMono.ttf (python scripts/fonts.py)
 """
 import base64
 import io
@@ -22,7 +22,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 PAGE = os.path.join(ROOT, "scripts", "forge", "forge.html")
 W, H, N, FPS = 1280, 360, 120, 24
-ORA, YEL, GRAY, DIMG = (255, 138, 31), (255, 210, 58), (156, 156, 156), (92, 92, 92)
+ORA, YEL, GRAY, DIMG = (188, 68, 45), (212, 85, 59), (156, 156, 156), (92, 92, 92)
 
 
 def render(only=None, ss=2):
@@ -38,7 +38,7 @@ def render(only=None, ss=2):
 
 
 def font(size, wght=500):
-    f = ImageFont.truetype(os.path.join(ROOT, "fonts", "GeistMono.ttf"), size)
+    f = ImageFont.truetype(os.path.join(ROOT, "fonts", "JetBrainsMono.ttf"), size)
     try:
         f.set_variation_by_axes([wght])
     except Exception:

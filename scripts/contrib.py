@@ -6,10 +6,10 @@ each other across a 3D city of contribution bars, seen in perspective. Every hit
 sends a shockwave across the floor and glitches the count, an extruded 3D number
 built from 0/1 cells.
 
-Text is in Geist Mono (SterlingHydro's type family), embedded from
+Text is in JetBrains Mono (the vanniworks.com type), embedded from
 assets/src/fonts. Built to stay light to animate (phones): the city is one
 picture, its 3D render baked once by `npm run studio -- city`
-(assets/src/city*.webp: GitHub greens, VANNI in molten lava with a breathing glow),
+(assets/src/city*.webp: GitHub greens, VANNI in molten clay with a breathing glow),
 and the two fighters are a 3D model (scripts/creatures.js: RobotExpressive by
 Tomás Laulhé, CC0, restyled) rendered once by `npm run bake` into strips of frames
 in assets/src/figures.json. Without that file they fall back to 0/1 text figures.
@@ -35,9 +35,9 @@ CACHE = os.path.join(ROOT, "assets", "contrib.json")
 LOGIN = os.environ.get("GH_LOGIN", "vanniworks")
 
 W, H = 1280, 540
-FONT = "'Geist Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace"
+FONT = "'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace"
 SRC = os.path.join(ROOT, "assets", "src")
-CREAM, YEL, ORA, RED = "#FFF1C2", "#FFD23A", "#FF8A1F", "#F0402A"
+CREAM, YEL, ORA, RED = "#FFFFFF", "#D4553B", "#BC442D", "#BC442D"
 GRID_LV = ["#121212", "#3a0e07", "#7a1d10", "#c4321d", ORA, YEL]
 T = 3.6  # one full exchange, seconds
 
@@ -99,10 +99,10 @@ def fetch():
 # ------------------------------------------------------------------ type and the baked city
 
 def font_faces():
-    """SterlingHydro's type, embedded (an SVG shown as <img> can't load fonts from anywhere
-    else): subsets of Geist Mono and Plus Jakarta Sans in assets/src/fonts."""
+    """The vanniworks.com type, embedded (an SVG shown as <img> can't load fonts from anywhere
+    else): a subset of JetBrains Mono in assets/src/fonts."""
     out = []
-    for fam, file in (("Geist Mono", "GeistMono.woff2"), ("Plus Jakarta Sans", "PlusJakartaSans.woff2")):
+    for fam, file in (("JetBrains Mono", "JetBrainsMono.woff2"),):
         with open(os.path.join(SRC, "fonts", file), "rb") as f:
             b64 = base64.b64encode(f.read()).decode()
         out.append(f"@font-face{{font-family:'{fam}';font-weight:100 900;src:url(data:font/woff2;base64,{b64}) format('woff2')}}")

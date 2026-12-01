@@ -69,7 +69,7 @@ const bRows = bgf.match(rowRe) || [];
 const bgfOpen = bgf.slice(0, bgf.indexOf('>') + 1);
 bRows.forEach((row, i) => {
   const delay = row.match(/animation-delay:([\d.]+)s/)?.[1] ?? '0';
-  const lit = row.replace(/ class="b"/, '').replace(/ style="[^"]*"/, ' style="fill:#3a1e08"');
+  const lit = row.replace(/ class="b"/, '').replace(/ style="[^"]*"/, ' style="fill:#2a120c"');
   add(`b${i}`, `${bgfOpen}${lit}</g>`, { cls: 'bo', delay }, { scale: 1 });
 });
 
@@ -80,7 +80,7 @@ const fhRows = face.match(/<text[^>]*class="fh"[^>]*>[^<]*<\/text>/g) || [];
 add(
   'fh',
   faceOpen.replace(' mask="url(#fmk)"', '') +
-    fhRows.map((r) => r.replace(/ class="fh"/, '').replace(/ fill="[^"]*"/, ' fill="#FFF1C2"')).join('') +
+    fhRows.map((r) => r.replace(/ class="fh"/, '').replace(/ fill="[^"]*"/, ' fill="#FFFFFF"')).join('') +
     '</g>'
 );
 
@@ -98,7 +98,7 @@ for (const u of hUses) {
 const lgHead = lg.slice(0, lg.indexOf('<g clip-path'));
 const lgClipOpen = lg.slice(lg.indexOf('<g clip-path'), lg.indexOf('>', lg.indexOf('<g clip-path')) + 1);
 for (const [d, uses] of buckets) {
-  add(`h${d}`, `${lgHead.replace(' class="lg"', '')}${lgClipOpen}<g fill="#FFF1C2">${uses.join('')}</g></g></svg>`, { cls: 'ho', delay: d });
+  add(`h${d}`, `${lgHead.replace(' class="lg"', '')}${lgClipOpen}<g fill="#FFFFFF">${uses.join('')}</g></g></svg>`, { cls: 'ho', delay: d });
 }
 
 /* render */
