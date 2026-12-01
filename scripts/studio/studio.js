@@ -31,8 +31,8 @@ function lava(seed, n = 512) {
   const crust = new ImageData(n, n);
   const glow = new ImageData(n, n);
   const ramp = (t) => {
-    // deep red -> orange -> yellow -> cream, by heat
-    const stops = [[0, [70, 6, 0]], [0.35, [230, 50, 20]], [0.62, [255, 110, 16]], [0.85, [255, 190, 40]], [1, [255, 230, 150]]];
+    // dark clay -> clay -> light clay -> white, by heat
+    const stops = [[0, [56, 14, 8]], [0.35, [150, 45, 28]], [0.62, [188, 68, 45]], [0.85, [212, 85, 59]], [1, [255, 236, 230]]];
     for (let i = 1; i < stops.length; i++) {
       if (t <= stops[i][0]) {
         const [p0, c0] = stops[i - 1];
@@ -137,7 +137,7 @@ async function city(job, renderer) {
   }
   for (const ps of clusters.values()) {
     const c = ps.reduce((a, p) => a.add(p), new THREE.Vector3()).divideScalar(ps.length);
-    const l = new THREE.PointLight(0xff6a1a, 40, 8, 2);
+    const l = new THREE.PointLight(0xd4553b, 40, 8, 2);
     l.position.set(c.x, 2.0, c.z);
     scene.add(l);
   }
@@ -207,10 +207,10 @@ export async function setup(job) {
     const d = img.data;
     for (let k = 0; k < d.length; k += 4) {
       // colour by heat, not by the blurred pixel (whose faint edges are only a few levels deep):
-      // red at the rim, orange, then yellow in the hottest places
+      // clay at the rim, light clay, then near white in the hottest places
       const t = Math.min(1, (0.3 * d[k] + 0.59 * d[k + 1] + 0.11 * d[k + 2]) / 150);
-      const c = t < 0.5 ? [240, 64 + 148 * t, 42 - 22 * t] : [255, 138 + 144 * (t - 0.5), 31 + 54 * (t - 0.5)];
-      d[k] = c[0];
+      const c = t < 0.5 ? [188 + 48 * t, 68 + 34 * t, 45 + 28 * t] : [212 + 86 * (t - 0.5), 85 + 270 * (t - 0.5), 59 + 302 * (t - 0.5)];
+      d[k] = Math.min(255, c[0]);
       d[k + 1] = Math.min(255, c[1]);
       d[k + 2] = c[2];
       d[k + 3] = t < 0.08 ? 0 : 255 * Math.min(1, (t - 0.08) * (t - 0.08) * 1.7);

@@ -24,10 +24,10 @@ BLACK = "#000000"
 BONE = "#F5F3F1"
 GRAY = "#9C9C9C"
 DIM = "#1F1F1F"
-YEL = "#FFD23A"
-ORA = "#FF8A1F"
-RED = "#F0402A"
-CREAM = "#FFF1C2"
+YEL = "#D4553B"
+ORA = "#BC442D"
+RED = "#BC442D"
+CREAM = "#FFFFFF"
 W = 1280
 TAU = 2 * math.pi
 RM = "@media (prefers-reduced-motion:reduce){*{animation:none!important}}"
@@ -41,8 +41,8 @@ def n(v):
 
 
 class Font:
-    def __init__(self, file, wght):
-        f = instantiateVariableFont(TTFont(os.path.join(FONTS, file)), {"wght": wght})
+    def __init__(self, file, wght, **axes):
+        f = instantiateVariableFont(TTFont(os.path.join(FONTS, file)), {"wght": wght, **axes})
         self.gs, self.cmap, self.upm, self.hmtx = f.getGlyphSet(), f.getBestCmap(), f["head"].unitsPerEm, f["hmtx"]
 
     def glyphs(self, text, size, x, y, tracking=0.0, anchor="start"):
@@ -64,10 +64,10 @@ class Font:
         return "".join(g[1] for g in gl), w
 
 
-# SterlingHydro's type for the key legends
-J7 = Font("PlusJakartaSans.ttf", 700)
-J8 = Font("PlusJakartaSans.ttf", 800)
-G5 = Font("GeistMono.ttf", 500)
+# the vanniworks.com type for the key legends: Archivo Expanded + JetBrains Mono
+J7 = Font("Archivo.ttf", 800, wdth=112)
+J8 = Font("Archivo.ttf", 800, wdth=118)
+G5 = Font("JetBrainsMono.ttf", 500)
 
 
 def txt(t, size, x, y, fill=GRAY, font=G5, anchor="start", tracking=None, extra=""):
