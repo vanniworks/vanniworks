@@ -2,3 +2,5 @@ node_modules/
 .playwright-mcp/
 /fonts/
 __pycache__/
+frames/
+studio/cal.json

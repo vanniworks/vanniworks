@@ -3,11 +3,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "bake": "node scripts/bake.mjs",
-    "studio": "node scripts/studio.mjs"
+    "island": "node studio/calendar.mjs && node studio/render.mjs island 1280 600 10.4 48 frames/wide && studio/encode.sh frames/wide art/island 30 50"
   },
-  "devDependencies": {
-    "playwright-core": "^1.65.1",
-    "three": "^0.170.0"
+  "dependencies": {
+    "playwright-core": "1.65.1",
+    "three": "0.170.0"
   }
 }
