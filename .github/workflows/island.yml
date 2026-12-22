@@ -1,0 +1,86 @@
+name: island
+
+# Renders the contribution island again when there are new contributions.
+on:
+  schedule:
+    - cron: "17 2 * * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency: island
+
+jobs:
+  calendar:
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.read.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: read
+        run: node studio/calendar.mjs
+        env:
+          # optional PAT secret (read:user) also counts private contributions
+          GH_TOKEN: ${{ secrets.GH_STATS_TOKEN || github.token }}
+          GH_LOGIN: ${{ github.repository_owner }}
+          FORCE: ${{ inputs.force }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: calendar
+          path: |
+            studio/cal.json
+            art/island.json
+
+  film:
+    needs: calendar
+    if: needs.calendar.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      matrix:
+        part: [1, 2, 3, 4, 5, 6]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          name: calendar
+      - run: npm ci
+      - run: node studio/render.mjs island 1280 600 10.4 16 frames/wide ${{ matrix.part }}/6
+      - run: node studio/render.mjs island 720 760 10.4 16 frames/phone ${{ matrix.part }}/6
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frames-${{ matrix.part }}
+          path: frames
+          retention-days: 1
+
+  publish:
+    needs: film
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: calendar
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: frames-*
+          path: frames
+          merge-multiple: true
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg webp
+      - run: |
+          test "$(ls frames/wide | wc -l)" = 312 && test "$(ls frames/phone | wc -l)" = 312
+          studio/encode.sh frames/wide art/island 30 50
+          studio/encode.sh frames/phone art/island-m 32 46
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add art/island*
+          git diff --cached --quiet || (git commit -m "render the island with new contributions" && git pull --rebase -q && git push)
