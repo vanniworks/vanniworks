@@ -1,33 +1,11 @@
 <div align="center">
+<a href="https://vanniworks.com"><picture><source media="(max-width: 600px)" type="image/avif" srcset="art/face-m.avif"><source media="(max-width: 600px)" srcset="art/face-m.webp"><source type="image/avif" srcset="art/face.avif"><img src="art/face.webp" alt="Vanni. Jovan Vasilevski, software engineer from Ohrid and Skopje, behind glass and moving water" width="100%" align="top"></picture></a><picture><source media="(max-width: 600px)" type="image/avif" srcset="art/line-m.avif"><source media="(max-width: 600px)" srcset="art/line-m.webp"><source type="image/avif" srcset="art/line.avif"><img src="art/line.webp" alt="" width="100%" align="top"></picture><picture><source media="(max-width: 600px)" srcset="art/statement-m.svg"><img src="art/statement.svg" alt="I build things that actually ship. Websites, SaaS products and apps for clients locally and globally. Software engineer, student at FINKI." width="100%" align="top"></picture>
 
-<a href="https://vanniworks.com">
-  <img src="assets/banner.svg" alt="VANNI WORKS" width="100%">
-</a>
+<picture><source media="(max-width: 600px)" type="image/avif" srcset="art/island-m.avif"><source media="(max-width: 600px)" srcset="art/island-m.webp"><source type="image/avif" srcset="art/island.avif"><img src="art/island.webp" alt="My contributions this year as an island of stones in a lake, one stone for each day" width="100%" align="top"></picture>
 
-<a href="https://vanniworks.com"><img src="assets/key-live.svg" alt="vanniworks.com (live)" width="44%"></a>
+<a href="https://vanniworks.com"><picture><source media="(max-width: 600px)" srcset="art/work-m.svg"><img src="art/work.svg" alt="10+ builds running in production. One person, the whole stack: Next.js, React, TypeScript, Java, Python, FastAPI, PostgreSQL, Cloudflare" width="100%" align="top"></picture></a>
 
-<img src="assets/bio.svg" alt="> software engineer and student at finki. i build websites, saas products and apps for clients locally and globally." width="100%">
+<a href="https://vanniworks.com"><picture><source media="(max-width: 600px)" srcset="art/website-m.svg"><img src="art/website.svg" alt="Website: vanniworks.com" width="32.4%"></picture></a> <a href="https://www.linkedin.com/in/jovanvasilevski"><picture><source media="(max-width: 600px)" srcset="art/linkedin-m.svg"><img src="art/linkedin.svg" alt="LinkedIn: jovanvasilevski" width="32.4%"></picture></a> <a href="https://www.instagram.com/vasilevski_j"><picture><source media="(max-width: 600px)" srcset="art/instagram-m.svg"><img src="art/instagram.svg" alt="Instagram: @vasilevski_j" width="32.4%"></picture></a>
 
-</div>
-
-<br>
-
-<img src="assets/t-contrib.svg" alt="contributions" width="100%">
-
-<img src="assets/contributions.svg" alt="contributions in the last year" width="100%">
-
-<br><br>
-
-<img src="assets/t-contact.svg" alt="contact" width="100%">
-
-<div align="center">
-
-<a href="https://vanniworks.com"><img src="assets/key-site.svg" alt="site: vanniworks.com" width="32%"></a>
-<a href="https://www.linkedin.com/in/jovanvasilevski"><img src="assets/key-linkedin.svg" alt="linkedin: jovanvasilevski" width="32%"></a>
-<a href="https://www.instagram.com/vasilevski_j"><img src="assets/key-instagram.svg" alt="instagram: @vasilevski_j" width="32%"></a>
-
-<br>
-
-<img src="assets/fire.webp" alt="a forged steel V standing in a fire on a bed of coals. built in 0 and 1, ohrid / skopje, mk" width="100%">
-
+<picture><source media="(max-width: 600px)" type="image/avif" srcset="art/end-m.avif"><source media="(max-width: 600px)" srcset="art/end-m.webp"><source type="image/avif" srcset="art/end.avif"><img src="art/end.webp" alt="" width="100%" align="top"></picture>
 </div>
